@@ -1,4 +1,4 @@
-```markdown
+
 # Pear Media AI Prototype 
 
 A responsive web application that integrates **AI-powered text enhancement and image generation workflows** using free APIs.
@@ -32,8 +32,6 @@ This project demonstrates two intelligent workflows:
 ---
 
 ## Project Structure
-
-```
 
 pearmedia-ai-prototype/
 ├── .env

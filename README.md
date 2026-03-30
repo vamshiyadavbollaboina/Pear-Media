@@ -1,56 +1,152 @@
-AI Style Lab: Gemini-Powered Image Workflow
-A sophisticated React application that bridges the gap between simple ideas and high-end AI art. This project uses Google Gemini 1.5 Flash for multimodal analysis and prompt engineering, and the Flux model for state-of-the-art image generation.
+```markdown
+# Pear Media AI Prototype 
 
-Core Workflows
-1. Creative Studio (Text → Image)
-Input: Enter a simple idea (e.g., "A cat in space").
+A responsive web application that integrates **AI-powered text enhancement and image generation workflows** using free APIs.
 
-Gemini Enhancement: The AI transforms your input into a 50-word "descriptive masterpiece" including specific lighting, camera angles, and artistic styles.
+---
 
-Generation: Uses the Flux model to render the enhanced prompt.
+## Overview
 
-2. Style Lab (Image → Variation)
-Vision Analysis: Upload any image. Gemini "sees" the subject, lighting, and style.
+This project demonstrates two intelligent workflows:
 
-Recreation: The app generates a completely new image variation based on Gemini’s structural description of your original file.
+### Workflow A – Creative Studio (Text)
+- User enters a simple prompt
+- AI enhances it into a detailed, descriptive prompt
+- User reviews and approves
+- Image is generated from the final prompt
 
-Tech Stack
-Framework: React (Functional Components & Hooks)
+### Workflow B – Style Lab (Image)
+- User uploads an image
+- AI analyzes subject, lighting, and artistic style
+- Generates a new variation based on the analysis
 
-LLM/Vision: Google Gemini 1.5 Flash
+---
 
-Image Engine: Pollinations.ai (Flux Model)
+## Tech Stack
 
-Environment: Secure API handling via .env
+- **Frontend:** React.js
+- **AI Model (Text + Vision):** Google Gemini API
+- **Image Generation:** Pollinations (Flux Model - Free)
+- **Styling:** CSS / Inline styles
 
-Getting Started
-Prerequisites
-A Gemini API Key. Get one for free at Google AI Studio.
+---
 
-Installation
-Clone the Repo:
+## Project Structure
 
-Bash
-git clone https://github.com/yourusername/gemini-style-lab.git
-cd gemini-style-lab
-Install Dependencies:
+```
 
-Bash
+pearmedia-ai-prototype/
+├── .env
+├── .gitignore
+├── README.md
+├── package.json
+└── src/
+├── App.js
+├── App.css
+├── components/
+│ ├── Navbar.js
+│ ├── WorkflowText.js
+│ ├── WorkflowImage.js
+│ └── ImageCard.js
+└── utils/
+├── apiHelpers.js
+└── constants.js
+
+````
+
+---
+
+## Setup Instructions
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/your-username/pearmedia-ai-prototype.git
+cd pearmedia-ai-prototype
+````
+
+---
+
+### Install Dependencies
+
+```bash
 npm install
-Setup Environment Variables:
-Create a .env file in the root folder:
+```
+### Run the Application
 
-Code snippet
-REACT_APP_GEMINI_KEY=your_gemini_api_key_here
-Launch:
-
-Bash
+```bash
 npm start
-Architecture Overview
-apiHelpers.js: Centralized logic for Google Gemini fetch requests. Handles both text-only prompts and inline_data for base64 image analysis.
+```
 
-WorkflowText.js: Manages the prompt engineering lifecycle (Input -> Enhance -> Approve -> Generate).
+Open:
 
-WorkflowImage.js: Handles file reading, base64 conversion, and vision-to-prompt logic.
+```
+http://localhost:3000
+```
 
-Flux Integration: Image generation is handled via a dynamic URL constructor with randomized seeds to ensure unique variations every time.
+---
+
+##  How It Works
+
+### Text Workflow
+
+1. Enter a simple prompt
+   Example:
+
+   ```
+   Robot in a garden
+   ```
+
+2. Click **Enhance Prompt**
+
+3. AI transforms it into:
+
+   ```
+   A futuristic humanoid robot standing in a lush green garden, surrounded by blooming flowers, soft sunlight filtering through leaves, cinematic wide-angle shot, hyper-realistic style
+   ```
+
+4. Click **Approve & Generate**
+
+---
+
+### Image Workflow
+
+1. Upload an image
+
+2. AI analyzes:
+
+   * Main subject
+   * Lighting
+   * Artistic style
+
+3. Example output:
+
+   ```
+   A city street at night with neon lights, cyberpunk style, dramatic lighting
+   ```
+
+4. Click **Generate Variation**
+
+---
+
+## APIs Used
+
+### 1. Google Gemini API
+
+* Text enhancement
+* Image analysis (vision)
+
+### 2. Pollinations API (Free)
+
+* Image generation
+---
+
+## Features
+
+✔ Prompt Engineering using AI
+✔ Image Generation (No cost)
+✔ Image Analysis (Vision AI)
+✔ Human-in-the-loop approval
+✔ Clean UI with two workflows
+
+------

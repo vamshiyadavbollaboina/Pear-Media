@@ -1,70 +1,56 @@
-# Getting Started with Create React App
+AI Style Lab: Gemini-Powered Image Workflow
+A sophisticated React application that bridges the gap between simple ideas and high-end AI art. This project uses Google Gemini 1.5 Flash for multimodal analysis and prompt engineering, and the Flux model for state-of-the-art image generation.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Core Workflows
+1. Creative Studio (Text → Image)
+Input: Enter a simple idea (e.g., "A cat in space").
 
-## Available Scripts
+Gemini Enhancement: The AI transforms your input into a 50-word "descriptive masterpiece" including specific lighting, camera angles, and artistic styles.
 
-In the project directory, you can run:
+Generation: Uses the Flux model to render the enhanced prompt.
 
-### `npm start`
+2. Style Lab (Image → Variation)
+Vision Analysis: Upload any image. Gemini "sees" the subject, lighting, and style.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Recreation: The app generates a completely new image variation based on Gemini’s structural description of your original file.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Tech Stack
+Framework: React (Functional Components & Hooks)
 
-### `npm test`
+LLM/Vision: Google Gemini 1.5 Flash
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Image Engine: Pollinations.ai (Flux Model)
 
-### `npm run build`
+Environment: Secure API handling via .env
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Getting Started
+Prerequisites
+A Gemini API Key. Get one for free at Google AI Studio.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Installation
+Clone the Repo:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Bash
+git clone https://github.com/yourusername/gemini-style-lab.git
+cd gemini-style-lab
+Install Dependencies:
 
-### `npm run eject`
+Bash
+npm install
+Setup Environment Variables:
+Create a .env file in the root folder:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Code snippet
+REACT_APP_GEMINI_KEY=your_gemini_api_key_here
+Launch:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Bash
+npm start
+Architecture Overview
+apiHelpers.js: Centralized logic for Google Gemini fetch requests. Handles both text-only prompts and inline_data for base64 image analysis.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+WorkflowText.js: Manages the prompt engineering lifecycle (Input -> Enhance -> Approve -> Generate).
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+WorkflowImage.js: Handles file reading, base64 conversion, and vision-to-prompt logic.
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Flux Integration: Image generation is handled via a dynamic URL constructor with randomized seeds to ensure unique variations every time.
